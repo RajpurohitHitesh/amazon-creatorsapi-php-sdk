@@ -218,9 +218,13 @@ class DefaultApi
         // Get OAuth2 token (creates/recreates token manager if needed)
         $token = $this->getOrCreateTokenManager()->getToken();
         
-        // Build OAuth2 headers
+        // Preserve the v1.2.0 compatibility fix: LWA uses a plain bearer token;
+        // Cognito credentials still require the Version suffix.
+        $version = $this->config->getVersion();
         $oauthHeaders = [
-            'Authorization' => "Bearer {$token}, Version {$this->config->getVersion()}"
+            'Authorization' => str_starts_with($version, '3.')
+                ? "Bearer {$token}"
+                : "Bearer {$token}, Version {$version}"
         ];
         
         return $oauthHeaders;

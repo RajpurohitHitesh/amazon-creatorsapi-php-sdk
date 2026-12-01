@@ -521,11 +521,11 @@ class SearchItemsRequestContent implements ModelInterface, ArrayAccess, \JsonSer
         if ($this->container['partnerTag'] === null) {
             $invalidProperties[] = "'partnerTag' can't be null";
         }
-        if ((mb_strlen($this->container['partnerTag']) > 64)) {
+        if ($this->container['partnerTag'] !== null && (mb_strlen($this->container['partnerTag']) > 64)) {
             $invalidProperties[] = "invalid value for 'partnerTag', the character length must be smaller than or equal to 64.";
         }
 
-        if (!preg_match("/.*\\S.*/", $this->container['partnerTag'])) {
+        if ($this->container['partnerTag'] !== null && !preg_match("/.*\\S.*/", $this->container['partnerTag'])) {
             $invalidProperties[] = "invalid value for 'partnerTag', must be conform to the pattern /.*\\S.*/.";
         }
 

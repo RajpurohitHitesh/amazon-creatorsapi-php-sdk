@@ -21,6 +21,8 @@ namespace Amazon\CreatorsAPI\v1;
  */
 class Configuration
 {
+    public const VERSION = '1.3.0';
+
     public const BOOLEAN_FORMAT_INT = 'int';
     public const BOOLEAN_FORMAT_STRING = 'string';
 
@@ -107,11 +109,11 @@ class Configuration
     protected $host = 'https://creatorsapi.amazon';
 
     /**
-     * User agent of the HTTP request, set to "creatorsapi-php-sdk/1.0.0" by default
+     * User agent of the HTTP request, set to "creatorsapi-php-sdk/1.3.0" by default
      *
      * @var string
      */
-    protected $userAgent = 'creatorsapi-php-sdk/1.3.0';
+    protected $userAgent = 'creatorsapi-php-sdk/' . self::VERSION;
 
     /**
      * Debug switch (default set to false)
@@ -536,7 +538,7 @@ class Configuration
         $report .= '    OS: ' . php_uname() . PHP_EOL;
         $report .= '    PHP Version: ' . PHP_VERSION . PHP_EOL;
         $report .= '    The version of the OpenAPI document: 2024-08-16' . PHP_EOL;
-        $report .= '    SDK Package Version: 1.0.0' . PHP_EOL;
+        $report .= '    SDK Package Version: ' . self::VERSION . PHP_EOL;
         $report .= '    Temp Folder Path: ' . self::getDefaultConfiguration()->getTempFolderPath() . PHP_EOL;
 
         return $report;

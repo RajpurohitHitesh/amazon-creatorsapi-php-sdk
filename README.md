@@ -1,5 +1,19 @@
 # Creators API PHP SDK Example
 
+Composer distribution of Amazon's Creators API PHP SDK, maintained by Hitesh Rajpurohit.
+This release includes upstream SDK **1.3.0** and retains this package's v3 credential compatibility fix.
+
+## Install with Composer
+
+```bash
+composer require rajpurohithitesh/amazon-creatorsapi-php-sdk:^1.3
+```
+
+Load `vendor/autoload.php` in your application. Laravel applications load it automatically.
+
+For `SearchItems`, provide a request body with a valid `partnerTag` for the target marketplace.
+See [CHANGELOG.md](CHANGELOG.md) for the changes in this release and [Amazon's SDK guide](https://affiliate-program.amazon.com/creatorsapi/docs/en-us/get-started/using-sdk) for upstream documentation.
+
 ## Prerequisites
 
 ### PHP Version Support
@@ -51,3 +65,12 @@ php SampleSearchItems.php
 
 #### Other Samples
 Check the `examples` directory for additional sample files with various API operations.
+
+## Development
+
+```bash
+composer install
+composer test
+```
+
+Package versions are published through Git tags, such as `v1.3.0`.
